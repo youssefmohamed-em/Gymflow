@@ -1,0 +1,19 @@
+{
+  "source": "Latest deeper read-only security investigation in this conversation; no new advisory scan during documentation task",
+  "historicalUniqueCriticalHighAdvisories": 29,
+  "historicalAffectedPackageNames": 7,
+  "fixApproval": false,
+  "fixVerification": false,
+  "lockfiles": [
+    {
+      "path": "D:/GymFlow/apps/backend/package-lock.json",
+      "sha256": "a70398affe98c8f518c5cf4f006d9a4a4f3b870ea2ae985d761f62c540b79936",
+      "unchangedSinceHistoricalScan": true
+    },
+    {
+      "path": "D:/GymFlow/apps/frontend/package-lock.json",
+      "sha256": "7ab9aa27dc2723b329484095b5a6bfdd21fb89ddeddb1717980acffebc350e5d",
+      "unchangedSinceHistoricalScan": true
+    }
+  ]
+}

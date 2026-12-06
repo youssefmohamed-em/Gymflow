@@ -1,0 +1,247 @@
+[
+  {
+    "path": "docker-compose.yaml",
+    "sha256": "a8899a0d7cc7f116d6c1ffea7b11d24b6ab9a740bd2efced34b264b53e467834",
+    "lines": 27
+  },
+  {
+    "path": "eslint.config.mjs",
+    "sha256": "f218f0f7f0e79a314a2f339e9e8471f8b6d474653b8a846da2e4ed3e14bad5b3",
+    "lines": 33
+  },
+  {
+    "path": "nest-cli.json",
+    "sha256": "84dc81177a0db2270bd71242b910f07982c56eec68285694c9cbffc3911912ba",
+    "lines": 9
+  },
+  {
+    "path": "package-lock.json",
+    "sha256": "a70398affe98c8f518c5cf4f006d9a4a4f3b870ea2ae985d761f62c540b79936",
+    "lines": 12692
+  },
+  {
+    "path": "package.json",
+    "sha256": "850ff5cd3a998d8b0819dc76f528058c059401de41f86594f655a0e958130c6e",
+    "lines": 97
+  },
+  {
+    "path": "prisma/migrations/20261121205133_init/migration.sql",
+    "sha256": "444f207102dd6686a958e0b308444e4400068c777337517bdd698c9770fdf49e",
+    "lines": 263
+  },
+  {
+    "path": "prisma/migrations/20261122090526_add_payment_model/migration.sql",
+    "sha256": "0b637f09f27e008b0c6a6544fe0af177ff938e23034bca8e1536a5ef6967502b",
+    "lines": 50
+  },
+  {
+    "path": "prisma/migrations/migration_lock.toml",
+    "sha256": "99836963713b4f5b269ad49af0ed3d7b0b2e336115c2f92dc9ac683d139d0900",
+    "lines": 4
+  },
+  {
+    "path": "prisma/schema.prisma",
+    "sha256": "64e8309bbe40c5af20da98ddbe8069b21f30bc220caad4823d24c3be65330c71",
+    "lines": 311
+  },
+  {
+    "path": "prisma/seed.ts",
+    "sha256": "bb2727cfd28b86677be9fc6b02ef3408736993811efe478269d269c7d719c05f",
+    "lines": 97
+  },
+  {
+    "path": "prisma7.config.ts",
+    "sha256": "1bc9e983ec3e1c120ad04e952004c6b9c5357887c181a4e8512d91561d09b827",
+    "lines": 19
+  },
+  {
+    "path": "README.md",
+    "sha256": "104251e63396b01b7747a03340cd75f0180f0d5d900bab7bcccb6d82ea19aef6",
+    "lines": 100
+  },
+  {
+    "path": "skills-lock.json",
+    "sha256": "1057a9d3f911269cce84a547af7f180b7b5cc535457503e00a093ec41205f120",
+    "lines": 72
+  },
+  {
+    "path": "src/app.controller.spec.ts",
+    "sha256": "43750c632fc7f5997ddd690d4c3989443ab29ebd8866ee1fec6f3885834f8054",
+    "lines": 23
+  },
+  {
+    "path": "src/app.controller.ts",
+    "sha256": "3469c5aa62e1ba5b183d9bb9d40193e91aa761fc5734d332650b0bd49c346266",
+    "lines": 13
+  },
+  {
+    "path": "src/app.module.ts",
+    "sha256": "f8238af521d03776f499228b6e72e90ea27f3bfb48ca9939f548384c5d24ca5a",
+    "lines": 19
+  },
+  {
+    "path": "src/app.service.ts",
+    "sha256": "5d4242d50092a353e5ab1f06663a89dbc714c7d9d70072ea03c83c5b14750f05",
+    "lines": 9
+  },
+  {
+    "path": "src/auth/auth.controller.spec.ts",
+    "sha256": "35775f66e77adb4cc6b852739a277112645a81aa0404594b5f6239dc6384eea7",
+    "lines": 40
+  },
+  {
+    "path": "src/auth/auth.controller.ts",
+    "sha256": "687c40144e9ac51eab12a6c71910cafef34750c0f51505ecb8109346cbf637b7",
+    "lines": 30
+  },
+  {
+    "path": "src/auth/auth.http.spec.ts",
+    "sha256": "5e8c99381027e33d152d551aab9f281bbf3d18bc5e1eea1543b756ac865640d9",
+    "lines": 96
+  },
+  {
+    "path": "src/auth/auth.module.ts",
+    "sha256": "150107bf5fd0610e0ee2080f759860e255588499272847265ef3cb79735e8a90",
+    "lines": 37
+  },
+  {
+    "path": "src/auth/auth.service.spec.ts",
+    "sha256": "b94693e34f882d470a4e1f4e648642dde69567794d40c37fdd4661115ef9f528",
+    "lines": 97
+  },
+  {
+    "path": "src/auth/auth.service.ts",
+    "sha256": "97db60563c316373a26abd40bf535dc835199dc89a57558e09a5159f586fdf7f",
+    "lines": 263
+  },
+  {
+    "path": "src/auth/constants/auth.constants.ts",
+    "sha256": "20ca9e016169a780b1b0644b52eb6dbc589bf9ecbcee024cdbda271e6133a30f",
+    "lines": 1
+  },
+  {
+    "path": "src/auth/dto/login.dto.ts",
+    "sha256": "24ecb72c5c9fe59fc77eba141af8e4a87e26942a3908f50fab338c69c80c9d07",
+    "lines": 19
+  },
+  {
+    "path": "src/auth/dto/register.dto.ts",
+    "sha256": "793004f3271c2783f879ed21ba5a6aa4ed062c1dc07a93fce42682190d2ebcf5",
+    "lines": 48
+  },
+  {
+    "path": "src/auth/guards/jwt-auth.guard.spec.ts",
+    "sha256": "a92430f530824fe5357b1208fbc13313ba16edaa4c7db05e313ebe02dcd6253b",
+    "lines": 23
+  },
+  {
+    "path": "src/auth/guards/jwt-auth.guard.ts",
+    "sha256": "51fc903ffa25cb72c7ecc1aa1fed8c9d5bf7c6dd2f7f0efe9d5fa1d7490b020c",
+    "lines": 6
+  },
+  {
+    "path": "src/auth/strategies/jwt.strategy.spec.ts",
+    "sha256": "a375b9f44c5cc63f8f3812f019b03bf930d95c30722b222b4a1496d130fb3f16",
+    "lines": 97
+  },
+  {
+    "path": "src/auth/strategies/jwt.strategy.ts",
+    "sha256": "3482123ca037dbe68d39248336592da76b2731059186ee2d970467e93a79b8b0",
+    "lines": 70
+  },
+  {
+    "path": "src/gyms/decorators/current-gym.decorator.spec.ts",
+    "sha256": "42ee0f40a228456054547dc586d68edc5a5dba584f3f0aef9c4577070b3e4f42",
+    "lines": 25
+  },
+  {
+    "path": "src/gyms/decorators/current-gym.decorator.ts",
+    "sha256": "17d7da4c247ca4d4e3a89d97e7483d271f1678874c158a03553ad301e637284e",
+    "lines": 11
+  },
+  {
+    "path": "src/gyms/guards/gym-context.guard.spec.ts",
+    "sha256": "5970416fc4b7fb23f5f9c1cb2cd5c707f9a2fdbe2cf06d10f01fe6c7081b1a07",
+    "lines": 93
+  },
+  {
+    "path": "src/gyms/guards/gym-context.guard.ts",
+    "sha256": "199b0182b8df18871011ccc3dc5a5f6b1d37b148d0254cee6fac9cdb82bcecfc",
+    "lines": 31
+  },
+  {
+    "path": "src/gyms/gyms.controller.spec.ts",
+    "sha256": "3921ca3e848b3ed2ffe7699900c771558dc47f306b7bad0c03e6497a45297964",
+    "lines": 32
+  },
+  {
+    "path": "src/gyms/gyms.controller.ts",
+    "sha256": "83a83af896d85d1792a28af1ed293e0080a3122a0cc5499f20b8e850f729c7e3",
+    "lines": 25
+  },
+  {
+    "path": "src/gyms/gyms.http.spec.ts",
+    "sha256": "7f464503fcbcb638f2e3d448b6767636b75c7af747abeac3075037a87a8d5b0f",
+    "lines": 130
+  },
+  {
+    "path": "src/gyms/gyms.module.ts",
+    "sha256": "60e6e08aa16c0b7e98854dc84b8cfc5fd9fb6be4a8b76cd02c5995068b43fcd2",
+    "lines": 14
+  },
+  {
+    "path": "src/gyms/gyms.service.spec.ts",
+    "sha256": "c2c33f15449215f9cd5a9b03b1b9b7147f31e6cb5dbd2c945ff4f848dfd4268d",
+    "lines": 45
+  },
+  {
+    "path": "src/gyms/gyms.service.ts",
+    "sha256": "fea79043285383c4b323b33da43afc78fcfe80933665ee5f423df9711654e427",
+    "lines": 93
+  },
+  {
+    "path": "src/gyms/types/gym-context.interface.ts",
+    "sha256": "2a653e87870fba1352464920c5ec200aa22c1b768afa52beebfb7331eaae53d6",
+    "lines": 18
+  },
+  {
+    "path": "src/main.ts",
+    "sha256": "0ba7a9edb7551f1739004e6c4b275319838425cc20eb4e0e19289991b6fec7a7",
+    "lines": 17
+  },
+  {
+    "path": "src/prisma/prisma.module.ts",
+    "sha256": "14d19dcd7848e4d134cd9eaa205818d5e0302123a5fc5ea2440d358a39f2fd25",
+    "lines": 10
+  },
+  {
+    "path": "src/prisma/prisma.service.spec.ts",
+    "sha256": "333da827f16490fa699e08dd3afc595847284ef100973d0c04b34cf895589e5b",
+    "lines": 19
+  },
+  {
+    "path": "src/prisma/prisma.service.ts",
+    "sha256": "8470260a63bdddf91d5420c6d015b8799f68e94b6de11a4ae04c34135840de5b",
+    "lines": 32
+  },
+  {
+    "path": "test/app.e2e-spec.ts",
+    "sha256": "191eb3068fadbce18c31e6ffa02ed6ed0cfd133573f23ef361d9ea413539f7e1",
+    "lines": 30
+  },
+  {
+    "path": "test/jest-e2e.json",
+    "sha256": "e5964a7412493afd594979b94374dd8e5fd87e96d23a514163bdb72198fda0ba",
+    "lines": 10
+  },
+  {
+    "path": "tsconfig.build.json",
+    "sha256": "ef5be6c06c3ac6c3eca6c81885a12d03e33059086b4b275cf39f6e9359965378",
+    "lines": 5
+  },
+  {
+    "path": "tsconfig.json",
+    "sha256": "3eb1f9a8f626dc1c29480c0ea0017230957fe70ec71eb464fd704d096925046f",
+    "lines": 28
+  }
+]

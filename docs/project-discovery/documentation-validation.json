@@ -1,0 +1,45 @@
+{
+  "testedAt": "2026-12-06T11:17:55.767Z",
+  "markdownFiles": 17,
+  "sourceFilesHashed": 49,
+  "sourceFilesChanged": [],
+  "brokenInternalLinks": [],
+  "invalidSourceReferences": [],
+  "unbalancedCodeFences": [],
+  "credentialPatternFindings": [],
+  "featureRowsChecked": 24,
+  "invalidFeatureStatuses": [],
+  "modelCoverage": {
+    "expected": 10,
+    "missing": []
+  },
+  "enumCoverage": {
+    "expected": 11,
+    "missing": []
+  },
+  "workflows": 13,
+  "workflowElementsEach": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "applicationTestsExecuted": false,
+  "databaseAccessed": false,
+  "sourceCodeModified": false,
+  "securityFixesApplied": false,
+  "documentationChecksPassed": true,
+  "databaseFieldCatalog": {
+    "expectedFields": 115,
+    "missingFields": []
+  }
+}
