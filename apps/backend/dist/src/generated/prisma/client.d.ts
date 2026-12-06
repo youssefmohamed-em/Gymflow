@@ -1,0 +1,18 @@
+import * as runtime from "@prisma/client/runtime/client";
+import * as $Class from "./internal/class.js";
+import * as Prisma from "./internal/prismaNamespace.js";
+export * as $Enums from './enums.js';
+export * from "./enums.js";
+export declare const PrismaClient: $Class.PrismaClientConstructor;
+export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts extends Prisma.PrismaClientOptions["omit"] = Prisma.PrismaClientOptions["omit"], ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>;
+export { Prisma };
+export type User = Prisma.UserModel;
+export type Gym = Prisma.GymModel;
+export type GymMembership = Prisma.GymMembershipModel;
+export type Branch = Prisma.BranchModel;
+export type StaffBranchAccess = Prisma.StaffBranchAccessModel;
+export type Member = Prisma.MemberModel;
+export type MembershipPlan = Prisma.MembershipPlanModel;
+export type MemberSubscription = Prisma.MemberSubscriptionModel;
+export type MemberBranchAccess = Prisma.MemberBranchAccessModel;
+export type Payment = Prisma.PaymentModel;

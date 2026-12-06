@@ -1,0 +1,14 @@
+import * as Prisma from './internal/prismaNamespaceBrowser.js';
+export { Prisma };
+export * as $Enums from './enums.js';
+export * from './enums.js';
+export type User = Prisma.UserModel;
+export type Gym = Prisma.GymModel;
+export type GymMembership = Prisma.GymMembershipModel;
+export type Branch = Prisma.BranchModel;
+export type StaffBranchAccess = Prisma.StaffBranchAccessModel;
+export type Member = Prisma.MemberModel;
+export type MembershipPlan = Prisma.MembershipPlanModel;
+export type MemberSubscription = Prisma.MemberSubscriptionModel;
+export type MemberBranchAccess = Prisma.MemberBranchAccessModel;
+export type Payment = Prisma.PaymentModel;
