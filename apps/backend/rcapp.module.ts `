@@ -1,0 +1,26 @@
+warning: in the working copy of 'D:\GymFlow\apps\backend\prisma\schema.prisma', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git "a/D:\\GymFlow-Backend\\prisma\\schema.prisma" "b/D:\\GymFlow\\apps\\backend\\prisma\\schema.prisma"[m
+[1mindex f279952..c068a83 100644[m
+[1m--- "a/D:\\GymFlow-Backend\\prisma\\schema.prisma"[m
+[1m+++ "b/D:\\GymFlow\\apps\\backend\\prisma\\schema.prisma"[m
+[36m@@ -184,12 +184,18 @@[m [mmodel StaffBranchAccess {[m
+ [m
+ model Member {[m
+   id     String @id @default(cuid())[m
+[31m-  userId String[m
+[32m+[m[32m  userId String?[m
+   gymId  String[m
+ [m
+[32m+[m[32m  // Gym-owned customer profile, independent of the optional platform identity.[m
+[32m+[m[32m  firstName String[m
+[32m+[m[32m  lastName  String[m
+[32m+[m[32m  email     String?[m
+[32m+[m[32m  phone     String?[m
+[32m+[m
+   status MemberStatus @default(ACTIVE)[m
+ [m
+[31m-  user User @relation(fields: [userId], references: [id], onDelete: Restrict)[m
+[32m+[m[32m  user User? @relation(fields: [userId], references: [id], onDelete: Restrict)[m
+ [m
+   gym Gym @relation(fields: [gymId], references: [id], onDelete: Restrict)[m
+ [m

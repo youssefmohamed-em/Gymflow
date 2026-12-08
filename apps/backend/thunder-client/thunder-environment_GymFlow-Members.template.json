@@ -1,0 +1,37 @@
+{
+  "client": "Thunder Client",
+  "environmentName": "GymFlow Members - Local Template",
+  "dateExported": "2026-12-07T00:00:00.000Z",
+  "version": "1.0",
+  "variables": [
+    {
+      "name": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "name": "accessToken",
+      "value": ""
+    },
+    {
+      "name": "gymId",
+      "value": ""
+    },
+    {
+      "name": "memberId",
+      "value": ""
+    },
+    {
+      "name": "foreignMemberId",
+      "value": ""
+    },
+    {
+      "name": "trainerAccessToken",
+      "value": ""
+    },
+    {
+      "name": "receptionistAccessToken",
+      "value": ""
+    }
+  ]
+}
+

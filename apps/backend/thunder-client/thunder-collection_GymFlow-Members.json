@@ -1,0 +1,836 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "GymFlow Members",
+  "dateExported": "2026-12-07T00:00:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "containerId": "",
+      "sortNum": 0,
+      "name": "00 Setup - Select and Verify Gym",
+      "_id": "f1c4d001-0000-4000-8000-000000000006",
+      "created": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "containerId": "",
+      "sortNum": 10000,
+      "name": "01 Members - Happy Path",
+      "_id": "f1c4d001-0000-4000-8000-000000000002",
+      "created": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "containerId": "",
+      "sortNum": 20000,
+      "name": "02 Authentication and Gym Context",
+      "_id": "f1c4d001-0000-4000-8000-000000000003",
+      "created": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "containerId": "",
+      "sortNum": 30000,
+      "name": "03 Cross-Gym Isolation",
+      "_id": "f1c4d001-0000-4000-8000-000000000004",
+      "created": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "containerId": "",
+      "sortNum": 40000,
+      "name": "04 Role Restrictions",
+      "_id": "f1c4d001-0000-4000-8000-000000000005",
+      "created": "2026-12-07T00:00:00.000Z"
+    }
+  ],
+  "requests": [
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000006",
+      "sortNum": 1000,
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{accessToken}}" }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Get My Gyms",
+      "url": "{{baseUrl}}/gyms/mine",
+      "method": "GET",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000190",
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000006",
+      "sortNum": 2000,
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{accessToken}}" },
+        { "name": "X-Gym-Id", "value": "{{gymId}}" }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Get Current Gym",
+      "url": "{{baseUrl}}/gyms/current",
+      "method": "GET",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000191",
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000002",
+      "sortNum": 10000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Create Member",
+      "url": "{{baseUrl}}/members",
+      "method": "POST",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000064",
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"firstName\": \"Mona\",\n  \"lastName\": \"Ali\",\n  \"email\": \"mona@example.com\",\n  \"phone\": \"+201000000000\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{memberId}}"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000002",
+      "sortNum": 20000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "List Members",
+      "url": "{{baseUrl}}/members",
+      "method": "GET",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000065",
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000002",
+      "sortNum": 30000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "List Members - Pagination",
+      "url": "{{baseUrl}}/members?page=1&limit=10",
+      "method": "GET",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000066",
+      "params": [
+        {
+          "name": "page",
+          "value": "1"
+        },
+        {
+          "name": "limit",
+          "value": "10"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000002",
+      "sortNum": 40000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "List Members - Search and Status",
+      "url": "{{baseUrl}}/members?page=1&limit=10&search=Mona&status=ACTIVE",
+      "method": "GET",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000067",
+      "params": [
+        {
+          "name": "page",
+          "value": "1"
+        },
+        {
+          "name": "limit",
+          "value": "10"
+        },
+        {
+          "name": "search",
+          "value": "Mona"
+        },
+        {
+          "name": "status",
+          "value": "ACTIVE"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000002",
+      "sortNum": 50000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Get Member by ID",
+      "url": "{{baseUrl}}/members/{{memberId}}",
+      "method": "GET",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000068",
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000002",
+      "sortNum": 60000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Update Member",
+      "url": "{{baseUrl}}/members/{{memberId}}",
+      "method": "PATCH",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000069",
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"lastName\": \"Hassan\",\n  \"phone\": null\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000002",
+      "sortNum": 70000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Change Member Status",
+      "url": "{{baseUrl}}/members/{{memberId}}/status",
+      "method": "PATCH",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-00000000006a",
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"INACTIVE\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000003",
+      "sortNum": 80000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Missing JWT",
+      "url": "{{baseUrl}}/members",
+      "method": "GET",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-00000000006b",
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000003",
+      "sortNum": 90000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Missing Gym Context",
+      "url": "{{baseUrl}}/members",
+      "method": "GET",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-00000000006c",
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000003",
+      "sortNum": 100000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "invalid-gym-id"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Invalid Gym ID",
+      "url": "{{baseUrl}}/members",
+      "method": "GET",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-00000000006d",
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000004",
+      "sortNum": 110000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Cross-Gym Get Member",
+      "url": "{{baseUrl}}/members/{{foreignMemberId}}",
+      "method": "GET",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-00000000006e",
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000004",
+      "sortNum": 120000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Cross-Gym Update Member",
+      "url": "{{baseUrl}}/members/{{foreignMemberId}}",
+      "method": "PATCH",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-00000000006f",
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"firstName\": \"Changed\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000004",
+      "sortNum": 130000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{accessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Cross-Gym Change Status",
+      "url": "{{baseUrl}}/members/{{foreignMemberId}}/status",
+      "method": "PATCH",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000070",
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"INACTIVE\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000005",
+      "sortNum": 140000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{trainerAccessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Trainer - List Denied",
+      "url": "{{baseUrl}}/members",
+      "method": "GET",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000071",
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000005",
+      "sortNum": 150000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{trainerAccessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Trainer - Get Denied",
+      "url": "{{baseUrl}}/members/{{memberId}}",
+      "method": "GET",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000072",
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000005",
+      "sortNum": 160000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{trainerAccessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Trainer - Create Denied",
+      "url": "{{baseUrl}}/members",
+      "method": "POST",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000073",
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"firstName\": \"Denied\",\n  \"lastName\": \"Customer\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000005",
+      "sortNum": 170000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{trainerAccessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Trainer - Update Denied",
+      "url": "{{baseUrl}}/members/{{memberId}}",
+      "method": "PATCH",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000074",
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"firstName\": \"Denied\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000005",
+      "sortNum": 180000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{trainerAccessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Trainer - Status Denied",
+      "url": "{{baseUrl}}/members/{{memberId}}/status",
+      "method": "PATCH",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000075",
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"INACTIVE\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    },
+    {
+      "containerId": "f1c4d001-0000-4000-8000-000000000005",
+      "sortNum": 190000,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{receptionistAccessToken}}"
+        },
+        {
+          "name": "X-Gym-Id",
+          "value": "{{gymId}}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "f1c4d001-0000-4000-8000-000000000001",
+      "name": "Receptionist - Status Denied",
+      "url": "{{baseUrl}}/members/{{memberId}}/status",
+      "method": "PATCH",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "created": "2026-12-07T00:00:00.000Z",
+      "_id": "f1c4d001-0000-4000-8000-000000000076",
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"INACTIVE\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    }
+  ]
+}
+

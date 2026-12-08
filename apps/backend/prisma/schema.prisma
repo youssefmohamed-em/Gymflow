@@ -184,12 +184,18 @@ model StaffBranchAccess {
 
 model Member {
   id     String @id @default(cuid())
-  userId String
+  userId String?
   gymId  String
+
+  // Gym-owned customer profile, independent of the optional platform identity.
+  firstName String
+  lastName  String
+  email     String?
+  phone     String?
 
   status MemberStatus @default(ACTIVE)
 
-  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  user User? @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   gym Gym @relation(fields: [gymId], references: [id], onDelete: Restrict)
 

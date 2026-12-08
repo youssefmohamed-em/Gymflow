@@ -116,6 +116,10 @@ exports.MemberScalarFieldEnum = {
     id: 'id',
     userId: 'userId',
     gymId: 'gymId',
+    firstName: 'firstName',
+    lastName: 'lastName',
+    email: 'email',
+    phone: 'phone',
     status: 'status',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'

@@ -12,6 +12,7 @@ const config_1 = require("@nestjs/config");
 const prisma_module_1 = require("./prisma/prisma.module");
 const auth_module_1 = require("./auth/auth.module");
 const gyms_module_1 = require("./gyms/gyms.module");
+const members_module_1 = require("./members/members.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -25,6 +26,7 @@ exports.AppModule = AppModule = __decorate([
             prisma_module_1.PrismaModule,
             auth_module_1.AuthModule,
             gyms_module_1.GymsModule,
+            members_module_1.MembersModule,
         ],
     })
 ], AppModule);

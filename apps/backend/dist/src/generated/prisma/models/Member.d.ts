@@ -11,6 +11,10 @@ export type MemberMinAggregateOutputType = {
     id: string | null;
     userId: string | null;
     gymId: string | null;
+    firstName: string | null;
+    lastName: string | null;
+    email: string | null;
+    phone: string | null;
     status: $Enums.MemberStatus | null;
     createdAt: Date | null;
     updatedAt: Date | null;
@@ -19,6 +23,10 @@ export type MemberMaxAggregateOutputType = {
     id: string | null;
     userId: string | null;
     gymId: string | null;
+    firstName: string | null;
+    lastName: string | null;
+    email: string | null;
+    phone: string | null;
     status: $Enums.MemberStatus | null;
     createdAt: Date | null;
     updatedAt: Date | null;
@@ -27,6 +35,10 @@ export type MemberCountAggregateOutputType = {
     id: number;
     userId: number;
     gymId: number;
+    firstName: number;
+    lastName: number;
+    email: number;
+    phone: number;
     status: number;
     createdAt: number;
     updatedAt: number;
@@ -36,6 +48,10 @@ export type MemberMinAggregateInputType = {
     id?: true;
     userId?: true;
     gymId?: true;
+    firstName?: true;
+    lastName?: true;
+    email?: true;
+    phone?: true;
     status?: true;
     createdAt?: true;
     updatedAt?: true;
@@ -44,6 +60,10 @@ export type MemberMaxAggregateInputType = {
     id?: true;
     userId?: true;
     gymId?: true;
+    firstName?: true;
+    lastName?: true;
+    email?: true;
+    phone?: true;
     status?: true;
     createdAt?: true;
     updatedAt?: true;
@@ -52,6 +72,10 @@ export type MemberCountAggregateInputType = {
     id?: true;
     userId?: true;
     gymId?: true;
+    firstName?: true;
+    lastName?: true;
+    email?: true;
+    phone?: true;
     status?: true;
     createdAt?: true;
     updatedAt?: true;
@@ -83,8 +107,12 @@ export type MemberGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 };
 export type MemberGroupByOutputType = {
     id: string;
-    userId: string;
+    userId: string | null;
     gymId: string;
+    firstName: string;
+    lastName: string;
+    email: string | null;
+    phone: string | null;
     status: $Enums.MemberStatus;
     createdAt: Date;
     updatedAt: Date;
@@ -100,19 +128,27 @@ export type MemberWhereInput = {
     OR?: Prisma.MemberWhereInput[];
     NOT?: Prisma.MemberWhereInput | Prisma.MemberWhereInput[];
     id?: Prisma.StringFilter<"Member"> | string;
-    userId?: Prisma.StringFilter<"Member"> | string;
+    userId?: Prisma.StringNullableFilter<"Member"> | string | null;
     gymId?: Prisma.StringFilter<"Member"> | string;
+    firstName?: Prisma.StringFilter<"Member"> | string;
+    lastName?: Prisma.StringFilter<"Member"> | string;
+    email?: Prisma.StringNullableFilter<"Member"> | string | null;
+    phone?: Prisma.StringNullableFilter<"Member"> | string | null;
     status?: Prisma.EnumMemberStatusFilter<"Member"> | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFilter<"Member"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"Member"> | Date | string;
-    user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
+    user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null;
     gym?: Prisma.XOR<Prisma.GymScalarRelationFilter, Prisma.GymWhereInput>;
     subscriptions?: Prisma.MemberSubscriptionListRelationFilter;
 };
 export type MemberOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
-    userId?: Prisma.SortOrder;
+    userId?: Prisma.SortOrderInput | Prisma.SortOrder;
     gymId?: Prisma.SortOrder;
+    firstName?: Prisma.SortOrder;
+    lastName?: Prisma.SortOrder;
+    email?: Prisma.SortOrderInput | Prisma.SortOrder;
+    phone?: Prisma.SortOrderInput | Prisma.SortOrder;
     status?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
@@ -127,19 +163,27 @@ export type MemberWhereUniqueInput = Prisma.AtLeast<{
     AND?: Prisma.MemberWhereInput | Prisma.MemberWhereInput[];
     OR?: Prisma.MemberWhereInput[];
     NOT?: Prisma.MemberWhereInput | Prisma.MemberWhereInput[];
-    userId?: Prisma.StringFilter<"Member"> | string;
+    userId?: Prisma.StringNullableFilter<"Member"> | string | null;
     gymId?: Prisma.StringFilter<"Member"> | string;
+    firstName?: Prisma.StringFilter<"Member"> | string;
+    lastName?: Prisma.StringFilter<"Member"> | string;
+    email?: Prisma.StringNullableFilter<"Member"> | string | null;
+    phone?: Prisma.StringNullableFilter<"Member"> | string | null;
     status?: Prisma.EnumMemberStatusFilter<"Member"> | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFilter<"Member"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"Member"> | Date | string;
-    user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
+    user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null;
     gym?: Prisma.XOR<Prisma.GymScalarRelationFilter, Prisma.GymWhereInput>;
     subscriptions?: Prisma.MemberSubscriptionListRelationFilter;
 }, "id" | "userId_gymId" | "id_gymId">;
 export type MemberOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
-    userId?: Prisma.SortOrder;
+    userId?: Prisma.SortOrderInput | Prisma.SortOrder;
     gymId?: Prisma.SortOrder;
+    firstName?: Prisma.SortOrder;
+    lastName?: Prisma.SortOrder;
+    email?: Prisma.SortOrderInput | Prisma.SortOrder;
+    phone?: Prisma.SortOrderInput | Prisma.SortOrder;
     status?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
@@ -152,25 +196,37 @@ export type MemberScalarWhereWithAggregatesInput = {
     OR?: Prisma.MemberScalarWhereWithAggregatesInput[];
     NOT?: Prisma.MemberScalarWhereWithAggregatesInput | Prisma.MemberScalarWhereWithAggregatesInput[];
     id?: Prisma.StringWithAggregatesFilter<"Member"> | string;
-    userId?: Prisma.StringWithAggregatesFilter<"Member"> | string;
+    userId?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null;
     gymId?: Prisma.StringWithAggregatesFilter<"Member"> | string;
+    firstName?: Prisma.StringWithAggregatesFilter<"Member"> | string;
+    lastName?: Prisma.StringWithAggregatesFilter<"Member"> | string;
+    email?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null;
+    phone?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null;
     status?: Prisma.EnumMemberStatusWithAggregatesFilter<"Member"> | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeWithAggregatesFilter<"Member"> | Date | string;
     updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Member"> | Date | string;
 };
 export type MemberCreateInput = {
     id?: string;
+    firstName: string;
+    lastName: string;
+    email?: string | null;
+    phone?: string | null;
     status?: $Enums.MemberStatus;
     createdAt?: Date | string;
     updatedAt?: Date | string;
-    user: Prisma.UserCreateNestedOneWithoutGymMembersInput;
+    user?: Prisma.UserCreateNestedOneWithoutGymMembersInput;
     gym: Prisma.GymCreateNestedOneWithoutMembersInput;
     subscriptions?: Prisma.MemberSubscriptionCreateNestedManyWithoutMemberInput;
 };
 export type MemberUncheckedCreateInput = {
     id?: string;
-    userId: string;
+    userId?: string | null;
     gymId: string;
+    firstName: string;
+    lastName: string;
+    email?: string | null;
+    phone?: string | null;
     status?: $Enums.MemberStatus;
     createdAt?: Date | string;
     updatedAt?: Date | string;
@@ -178,17 +234,25 @@ export type MemberUncheckedCreateInput = {
 };
 export type MemberUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
+    firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+    lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-    user?: Prisma.UserUpdateOneRequiredWithoutGymMembersNestedInput;
+    user?: Prisma.UserUpdateOneWithoutGymMembersNestedInput;
     gym?: Prisma.GymUpdateOneRequiredWithoutMembersNestedInput;
     subscriptions?: Prisma.MemberSubscriptionUpdateManyWithoutMemberNestedInput;
 };
 export type MemberUncheckedUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    userId?: Prisma.StringFieldUpdateOperationsInput | string;
+    userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     gymId?: Prisma.StringFieldUpdateOperationsInput | string;
+    firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+    lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -196,22 +260,34 @@ export type MemberUncheckedUpdateInput = {
 };
 export type MemberCreateManyInput = {
     id?: string;
-    userId: string;
+    userId?: string | null;
     gymId: string;
+    firstName: string;
+    lastName: string;
+    email?: string | null;
+    phone?: string | null;
     status?: $Enums.MemberStatus;
     createdAt?: Date | string;
     updatedAt?: Date | string;
 };
 export type MemberUpdateManyMutationInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
+    firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+    lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type MemberUncheckedUpdateManyInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    userId?: Prisma.StringFieldUpdateOperationsInput | string;
+    userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     gymId?: Prisma.StringFieldUpdateOperationsInput | string;
+    firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+    lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -236,6 +312,10 @@ export type MemberCountOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
     gymId?: Prisma.SortOrder;
+    firstName?: Prisma.SortOrder;
+    lastName?: Prisma.SortOrder;
+    email?: Prisma.SortOrder;
+    phone?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
@@ -244,6 +324,10 @@ export type MemberMaxOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
     gymId?: Prisma.SortOrder;
+    firstName?: Prisma.SortOrder;
+    lastName?: Prisma.SortOrder;
+    email?: Prisma.SortOrder;
+    phone?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
@@ -252,6 +336,10 @@ export type MemberMinOrderByAggregateInput = {
     id?: Prisma.SortOrder;
     userId?: Prisma.SortOrder;
     gymId?: Prisma.SortOrder;
+    firstName?: Prisma.SortOrder;
+    lastName?: Prisma.SortOrder;
+    email?: Prisma.SortOrder;
+    phone?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
@@ -353,6 +441,10 @@ export type MemberUpdateOneRequiredWithoutSubscriptionsNestedInput = {
 };
 export type MemberCreateWithoutUserInput = {
     id?: string;
+    firstName: string;
+    lastName: string;
+    email?: string | null;
+    phone?: string | null;
     status?: $Enums.MemberStatus;
     createdAt?: Date | string;
     updatedAt?: Date | string;
@@ -362,6 +454,10 @@ export type MemberCreateWithoutUserInput = {
 export type MemberUncheckedCreateWithoutUserInput = {
     id?: string;
     gymId: string;
+    firstName: string;
+    lastName: string;
+    email?: string | null;
+    phone?: string | null;
     status?: $Enums.MemberStatus;
     createdAt?: Date | string;
     updatedAt?: Date | string;
@@ -393,23 +489,35 @@ export type MemberScalarWhereInput = {
     OR?: Prisma.MemberScalarWhereInput[];
     NOT?: Prisma.MemberScalarWhereInput | Prisma.MemberScalarWhereInput[];
     id?: Prisma.StringFilter<"Member"> | string;
-    userId?: Prisma.StringFilter<"Member"> | string;
+    userId?: Prisma.StringNullableFilter<"Member"> | string | null;
     gymId?: Prisma.StringFilter<"Member"> | string;
+    firstName?: Prisma.StringFilter<"Member"> | string;
+    lastName?: Prisma.StringFilter<"Member"> | string;
+    email?: Prisma.StringNullableFilter<"Member"> | string | null;
+    phone?: Prisma.StringNullableFilter<"Member"> | string | null;
     status?: Prisma.EnumMemberStatusFilter<"Member"> | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFilter<"Member"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"Member"> | Date | string;
 };
 export type MemberCreateWithoutGymInput = {
     id?: string;
+    firstName: string;
+    lastName: string;
+    email?: string | null;
+    phone?: string | null;
     status?: $Enums.MemberStatus;
     createdAt?: Date | string;
     updatedAt?: Date | string;
-    user: Prisma.UserCreateNestedOneWithoutGymMembersInput;
+    user?: Prisma.UserCreateNestedOneWithoutGymMembersInput;
     subscriptions?: Prisma.MemberSubscriptionCreateNestedManyWithoutMemberInput;
 };
 export type MemberUncheckedCreateWithoutGymInput = {
     id?: string;
-    userId: string;
+    userId?: string | null;
+    firstName: string;
+    lastName: string;
+    email?: string | null;
+    phone?: string | null;
     status?: $Enums.MemberStatus;
     createdAt?: Date | string;
     updatedAt?: Date | string;
@@ -438,16 +546,24 @@ export type MemberUpdateManyWithWhereWithoutGymInput = {
 };
 export type MemberCreateWithoutSubscriptionsInput = {
     id?: string;
+    firstName: string;
+    lastName: string;
+    email?: string | null;
+    phone?: string | null;
     status?: $Enums.MemberStatus;
     createdAt?: Date | string;
     updatedAt?: Date | string;
-    user: Prisma.UserCreateNestedOneWithoutGymMembersInput;
+    user?: Prisma.UserCreateNestedOneWithoutGymMembersInput;
     gym: Prisma.GymCreateNestedOneWithoutMembersInput;
 };
 export type MemberUncheckedCreateWithoutSubscriptionsInput = {
     id?: string;
-    userId: string;
+    userId?: string | null;
     gymId: string;
+    firstName: string;
+    lastName: string;
+    email?: string | null;
+    phone?: string | null;
     status?: $Enums.MemberStatus;
     createdAt?: Date | string;
     updatedAt?: Date | string;
@@ -467,16 +583,24 @@ export type MemberUpdateToOneWithWhereWithoutSubscriptionsInput = {
 };
 export type MemberUpdateWithoutSubscriptionsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
+    firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+    lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-    user?: Prisma.UserUpdateOneRequiredWithoutGymMembersNestedInput;
+    user?: Prisma.UserUpdateOneWithoutGymMembersNestedInput;
     gym?: Prisma.GymUpdateOneRequiredWithoutMembersNestedInput;
 };
 export type MemberUncheckedUpdateWithoutSubscriptionsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    userId?: Prisma.StringFieldUpdateOperationsInput | string;
+    userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     gymId?: Prisma.StringFieldUpdateOperationsInput | string;
+    firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+    lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -484,12 +608,20 @@ export type MemberUncheckedUpdateWithoutSubscriptionsInput = {
 export type MemberCreateManyUserInput = {
     id?: string;
     gymId: string;
+    firstName: string;
+    lastName: string;
+    email?: string | null;
+    phone?: string | null;
     status?: $Enums.MemberStatus;
     createdAt?: Date | string;
     updatedAt?: Date | string;
 };
 export type MemberUpdateWithoutUserInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
+    firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+    lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -499,6 +631,10 @@ export type MemberUpdateWithoutUserInput = {
 export type MemberUncheckedUpdateWithoutUserInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
     gymId?: Prisma.StringFieldUpdateOperationsInput | string;
+    firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+    lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -507,28 +643,44 @@ export type MemberUncheckedUpdateWithoutUserInput = {
 export type MemberUncheckedUpdateManyWithoutUserInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
     gymId?: Prisma.StringFieldUpdateOperationsInput | string;
+    firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+    lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type MemberCreateManyGymInput = {
     id?: string;
-    userId: string;
+    userId?: string | null;
+    firstName: string;
+    lastName: string;
+    email?: string | null;
+    phone?: string | null;
     status?: $Enums.MemberStatus;
     createdAt?: Date | string;
     updatedAt?: Date | string;
 };
 export type MemberUpdateWithoutGymInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
+    firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+    lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-    user?: Prisma.UserUpdateOneRequiredWithoutGymMembersNestedInput;
+    user?: Prisma.UserUpdateOneWithoutGymMembersNestedInput;
     subscriptions?: Prisma.MemberSubscriptionUpdateManyWithoutMemberNestedInput;
 };
 export type MemberUncheckedUpdateWithoutGymInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    userId?: Prisma.StringFieldUpdateOperationsInput | string;
+    userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+    lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -536,7 +688,11 @@ export type MemberUncheckedUpdateWithoutGymInput = {
 };
 export type MemberUncheckedUpdateManyWithoutGymInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
-    userId?: Prisma.StringFieldUpdateOperationsInput | string;
+    userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    firstName?: Prisma.StringFieldUpdateOperationsInput | string;
+    lastName?: Prisma.StringFieldUpdateOperationsInput | string;
+    email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -557,10 +713,14 @@ export type MemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id?: boolean;
     userId?: boolean;
     gymId?: boolean;
+    firstName?: boolean;
+    lastName?: boolean;
+    email?: boolean;
+    phone?: boolean;
     status?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-    user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    user?: boolean | Prisma.Member$userArgs<ExtArgs>;
     gym?: boolean | Prisma.GymDefaultArgs<ExtArgs>;
     subscriptions?: boolean | Prisma.Member$subscriptionsArgs<ExtArgs>;
     _count?: boolean | Prisma.MemberCountOutputTypeDefaultArgs<ExtArgs>;
@@ -569,56 +729,72 @@ export type MemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
     id?: boolean;
     userId?: boolean;
     gymId?: boolean;
+    firstName?: boolean;
+    lastName?: boolean;
+    email?: boolean;
+    phone?: boolean;
     status?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-    user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    user?: boolean | Prisma.Member$userArgs<ExtArgs>;
     gym?: boolean | Prisma.GymDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["member"]>;
 export type MemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     userId?: boolean;
     gymId?: boolean;
+    firstName?: boolean;
+    lastName?: boolean;
+    email?: boolean;
+    phone?: boolean;
     status?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-    user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    user?: boolean | Prisma.Member$userArgs<ExtArgs>;
     gym?: boolean | Prisma.GymDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["member"]>;
 export type MemberSelectScalar = {
     id?: boolean;
     userId?: boolean;
     gymId?: boolean;
+    firstName?: boolean;
+    lastName?: boolean;
+    email?: boolean;
+    phone?: boolean;
     status?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
 };
-export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "gymId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["member"]>;
+export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "gymId" | "firstName" | "lastName" | "email" | "phone" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["member"]>;
 export type MemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    user?: boolean | Prisma.Member$userArgs<ExtArgs>;
     gym?: boolean | Prisma.GymDefaultArgs<ExtArgs>;
     subscriptions?: boolean | Prisma.Member$subscriptionsArgs<ExtArgs>;
     _count?: boolean | Prisma.MemberCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type MemberIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    user?: boolean | Prisma.Member$userArgs<ExtArgs>;
     gym?: boolean | Prisma.GymDefaultArgs<ExtArgs>;
 };
 export type MemberIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    user?: boolean | Prisma.Member$userArgs<ExtArgs>;
     gym?: boolean | Prisma.GymDefaultArgs<ExtArgs>;
 };
 export type $MemberPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     name: "Member";
     objects: {
-        user: Prisma.$UserPayload<ExtArgs>;
+        user: Prisma.$UserPayload<ExtArgs> | null;
         gym: Prisma.$GymPayload<ExtArgs>;
         subscriptions: Prisma.$MemberSubscriptionPayload<ExtArgs>[];
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: string;
-        userId: string;
+        userId: string | null;
         gymId: string;
+        firstName: string;
+        lastName: string;
+        email: string | null;
+        phone: string | null;
         status: $Enums.MemberStatus;
         createdAt: Date;
         updatedAt: Date;
@@ -674,7 +850,7 @@ export interface MemberDelegate<ExtArgs extends runtime.Types.Extensions.Interna
 }
 export interface Prisma__MemberClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise";
-    user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
+    user<T extends Prisma.Member$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Member$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
     gym<T extends Prisma.GymDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GymDefaultArgs<ExtArgs>>): Prisma.Prisma__GymClient<runtime.Types.Result.GetResult<Prisma.$GymPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
     subscriptions<T extends Prisma.Member$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Member$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MemberSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): runtime.Types.Utils.JsPromise<TResult1 | TResult2>;
@@ -685,6 +861,10 @@ export interface MemberFieldRefs {
     readonly id: Prisma.FieldRef<"Member", 'String'>;
     readonly userId: Prisma.FieldRef<"Member", 'String'>;
     readonly gymId: Prisma.FieldRef<"Member", 'String'>;
+    readonly firstName: Prisma.FieldRef<"Member", 'String'>;
+    readonly lastName: Prisma.FieldRef<"Member", 'String'>;
+    readonly email: Prisma.FieldRef<"Member", 'String'>;
+    readonly phone: Prisma.FieldRef<"Member", 'String'>;
     readonly status: Prisma.FieldRef<"Member", 'MemberStatus'>;
     readonly createdAt: Prisma.FieldRef<"Member", 'DateTime'>;
     readonly updatedAt: Prisma.FieldRef<"Member", 'DateTime'>;
@@ -788,6 +968,12 @@ export type MemberDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type MemberDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     where?: Prisma.MemberWhereInput;
     limit?: number;
+};
+export type Member$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    select?: Prisma.UserSelect<ExtArgs> | null;
+    omit?: Prisma.UserOmit<ExtArgs> | null;
+    include?: Prisma.UserInclude<ExtArgs> | null;
+    where?: Prisma.UserWhereInput;
 };
 export type Member$subscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.MemberSubscriptionSelect<ExtArgs> | null;

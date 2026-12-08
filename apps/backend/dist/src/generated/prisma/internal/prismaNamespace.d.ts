@@ -1016,6 +1016,10 @@ export declare const MemberScalarFieldEnum: {
     readonly id: "id";
     readonly userId: "userId";
     readonly gymId: "gymId";
+    readonly firstName: "firstName";
+    readonly lastName: "lastName";
+    readonly email: "email";
+    readonly phone: "phone";
     readonly status: "status";
     readonly createdAt: "createdAt";
     readonly updatedAt: "updatedAt";

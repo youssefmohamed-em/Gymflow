@@ -333,6 +333,10 @@ export type UserScalarRelationFilter = {
     is?: Prisma.UserWhereInput;
     isNot?: Prisma.UserWhereInput;
 };
+export type UserNullableScalarRelationFilter = {
+    is?: Prisma.UserWhereInput | null;
+    isNot?: Prisma.UserWhereInput | null;
+};
 export type StringFieldUpdateOperationsInput = {
     set?: string;
 };
@@ -365,10 +369,12 @@ export type UserCreateNestedOneWithoutGymMembersInput = {
     connectOrCreate?: Prisma.UserCreateOrConnectWithoutGymMembersInput;
     connect?: Prisma.UserWhereUniqueInput;
 };
-export type UserUpdateOneRequiredWithoutGymMembersNestedInput = {
+export type UserUpdateOneWithoutGymMembersNestedInput = {
     create?: Prisma.XOR<Prisma.UserCreateWithoutGymMembersInput, Prisma.UserUncheckedCreateWithoutGymMembersInput>;
     connectOrCreate?: Prisma.UserCreateOrConnectWithoutGymMembersInput;
     upsert?: Prisma.UserUpsertWithoutGymMembersInput;
+    disconnect?: Prisma.UserWhereInput | boolean;
+    delete?: Prisma.UserWhereInput | boolean;
     connect?: Prisma.UserWhereUniqueInput;
     update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGymMembersInput, Prisma.UserUpdateWithoutGymMembersInput>, Prisma.UserUncheckedUpdateWithoutGymMembersInput>;
 };
